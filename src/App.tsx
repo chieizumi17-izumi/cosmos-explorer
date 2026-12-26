@@ -418,7 +418,6 @@ function Planet({
   selected,
   onSelect,
   registerPlanet,
-  timeScale,
   simulationTimeRef,
 }: PlanetProps) {
   const orbitRef = useRef<Group>(null);
