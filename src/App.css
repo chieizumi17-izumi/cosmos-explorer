@@ -1261,3 +1261,32 @@ input:focus-visible {
     transition: none;
   }
 }
+
+/* ========================================
+   Mobile Header Visibility Fix
+======================================== */
+
+@media (max-width: 700px) {
+  .app-sidebar {
+    background: rgba(8, 14, 28, 0.96);
+    color: #ffffff;
+  }
+
+  .app-sidebar .sidebar-header {
+    color: #ffffff;
+  }
+
+  .app-sidebar .sidebar-header h1 {
+    color: #ffffff;
+    opacity: 1;
+    -webkit-text-fill-color: #ffffff;
+  }
+
+  .app-sidebar .sidebar-toggle {
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
