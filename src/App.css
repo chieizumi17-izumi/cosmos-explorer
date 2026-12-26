@@ -1416,3 +1416,161 @@ input:focus-visible {
     animation: none;
   }
 }
+
+/* ========================================
+   STEP 14-③ モバイルUI最終調整
+======================================== */
+
+@media (max-width: 700px) {
+  /* 惑星Dockの操作性 */
+  .mobile-planet-nav {
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-planet-button {
+    scroll-snap-align: center;
+    touch-action: manipulation;
+  }
+
+  /* ボトムシート */
+  .planet-bottom-sheet {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* サイドバー */
+  .app-sidebar {
+    max-height: calc(100dvh - 20px);
+  }
+
+  /* ステータス表示 */
+  .cosmos-status {
+    pointer-events: none;
+  }
+}
+
+/* 小さなスマートフォン */
+@media (max-width: 360px) {
+  .mobile-planet-button {
+    min-width: 56px;
+  }
+
+  .cosmos-status {
+    padding: 8px 12px;
+  }
+}
+/* ========================================
+   STEP 14-③ 3D惑星ラベル
+======================================== */
+
+.planet-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 10px;
+
+  background: rgba(8, 15, 30, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 20px;
+
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.planet-label:hover {
+  background: rgba(37, 99, 235, 0.3);
+  border-color: #60a5fa;
+  transform: translateY(-2px);
+}
+
+.planet-label.selected {
+  background: rgba(37, 99, 235, 0.35);
+  border-color: #60a5fa;
+  color: #ffffff;
+
+  box-shadow:
+    0 0 15px rgba(59, 130, 246, 0.35);
+}
+
+.planet-label-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #60a5fa;
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.7);
+}
+
+.planet-label.selected .planet-label-dot {
+  background: #facc15;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+}
+
+/* スマホ */
+@media (max-width: 700px) {
+  .planet-label {
+    padding: 5px 8px;
+    font-size: 11px;
+    gap: 5px;
+  }
+}
+/* ========================================
+   Planet Label Toggle Button
+   STEP 14-03
+======================================== */
+
+.sidebar-section .label-toggle-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  border-radius: 10px;
+
+  color: #dbeafe;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.sidebar-section .label-toggle-button:hover {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: rgba(96, 165, 250, 0.5);
+}
+
+.sidebar-section .label-toggle-button[aria-pressed="true"] {
+  background: rgba(37, 99, 235, 0.25);
+  border-color: #60a5fa;
+}
+
+.sidebar-section .label-toggle-button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}

@@ -1,5 +1,10 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Stars, useTexture } from "@react-three/drei";
+import {
+  OrbitControls,
+  Stars,
+  useTexture,
+  Html,
+} from "@react-three/drei";
 import {
   Suspense,
   useEffect,
@@ -411,7 +416,56 @@ type PlanetProps = {
   registerPlanet: (name: string, group: Group | null) => void;
   timeScale: number;
   simulationTimeRef: React.RefObject<number>;
+  isMobile: boolean;
+  showPlanetLabels: boolean;
 };
+
+// ========================================
+// STEP 14-③ 惑星ラベル
+// ========================================
+type PlanetLabelProps = {
+  planet: PlanetData;
+  selected: boolean;
+  onSelect: (planet: PlanetData) => void;
+  isMobile: boolean;
+};
+
+function PlanetLabel({
+  planet,
+  selected,
+  onSelect,
+  isMobile,
+}: PlanetLabelProps) {
+  const labelHeight = isMobile
+    ? Math.max(planet.size, 0.48) + 0.35
+    : planet.size + 0.35;
+
+  return (
+    <Html
+      position={[0, labelHeight, 0]}
+      center
+      distanceFactor={isMobile ? 8 : 10}
+      zIndexRange={[10, 0]}
+    >
+      <button
+        type="button"
+        className={`planet-label ${
+          selected ? "selected" : ""
+        }`}
+        onClick={(event) => {
+          event.stopPropagation();
+          onSelect(planet);
+        }}
+        aria-label={`${planet.name}を選択`}
+      >
+        <span className="planet-label-dot" />
+        <span className="planet-label-name">
+          {planet.name}
+        </span>
+      </button>
+    </Html>
+  );
+}
 
 function Planet({
   data,
@@ -419,6 +473,8 @@ function Planet({
   onSelect,
   registerPlanet,
   simulationTimeRef,
+  isMobile,
+  showPlanetLabels,
 }: PlanetProps) {
   const orbitRef = useRef<Group>(null);
   const planetRef = useRef<Mesh>(null);
@@ -426,6 +482,16 @@ function Planet({
   // 惑星のテクスチャを生成
   const texture = usePlanetTexture(data.name);
 
+  // スマホでは小さな惑星を少し大きく表示
+  const displaySize = isMobile
+    ? Math.max(data.size, 0.48)
+    : data.size;
+
+  // タップしやすい当たり判定
+  const hitSize = isMobile
+    ? Math.max(displaySize * 1.5, 0.75)
+    : displaySize;
+  
   useFrame(() => {
     const days = simulationTimeRef.current;
     
@@ -468,7 +534,13 @@ function Planet({
               document.body.style.cursor = "auto";
             }}
           >
-            <sphereGeometry args={[data.size, 64, 64]} />
+            <sphereGeometry
+              args={[
+                displaySize,
+                isMobile ? 32 : 64,
+                isMobile ? 24 : 64,
+              ]}
+            />
 
             <meshStandardMaterial
               map={texture}
@@ -480,6 +552,52 @@ function Planet({
               emissiveIntensity={selected ? 0.15 : 0}
             />
           </mesh>
+          
+          {/* スマホ用のタップ判定 */}
+          {isMobile && (
+            <mesh
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect(data);
+              }}
+            >
+              <sphereGeometry args={[hitSize, 24, 24]} />
+
+              <meshBasicMaterial
+                transparent
+                opacity={0}
+                depthWrite={false}
+                colorWrite={false}
+              />
+            </mesh>
+          )}
+
+          {/* 選択中の惑星をハイライト */}
+          {selected && (
+            <mesh>
+              <sphereGeometry
+                args={[displaySize * 1.12, 48, 48]}
+              />
+
+              <meshBasicMaterial
+                color={data.color}
+                transparent
+                opacity={0.12}
+                side={THREE.BackSide}
+                depthWrite={false}
+              />
+            </mesh>
+          )}
+
+          {/* 惑星名ラベル */}
+          {showPlanetLabels && (
+            <PlanetLabel
+              planet={data}
+              selected={selected}
+              onSelect={onSelect}
+              isMobile={isMobile}
+            />
+          )}
 
           {/* 地球の雲と月 */}
           {data.name === "地球" && (
@@ -619,6 +737,8 @@ type SpaceSceneProps = {
   onSelectPlanet: (planet: PlanetData) => void;
   timeScale: number;
   simulationTimeRef: React.RefObject<number>;
+  isMobile: boolean;
+  showPlanetLabels: boolean;
 };
 
 function SpaceScene({
@@ -626,6 +746,8 @@ function SpaceScene({
   onSelectPlanet,
   timeScale,
   simulationTimeRef,
+  isMobile,
+  showPlanetLabels,
 }: SpaceSceneProps) {
   const planetRefs = useRef(new Map<string, Group>());
 
@@ -649,16 +771,17 @@ function SpaceScene({
 
       <color attach="background" args={["#02030a"]} />
 
-      <ambientLight intensity={0.2} />
+      {/* スマホでは惑星の暗い部分を少し明るくする */}
+      <ambientLight intensity={isMobile ? 0.8 : 0.2} />
 
       <Stars
         radius={150}
         depth={80}
-        count={6000}
+        count={isMobile ? 2500 : 6000}
         factor={4}
         saturation={0}
         fade
-        speed={0.3}
+        speed={isMobile ? 0.1 : 0.3}
       />
 
       <Sun simulationTimeRef={simulationTimeRef} />
@@ -672,6 +795,8 @@ function SpaceScene({
           registerPlanet={registerPlanet}
           timeScale={timeScale}
           simulationTimeRef={simulationTimeRef}
+          isMobile={isMobile}
+          showPlanetLabels={showPlanetLabels}
         />
       ))}
 
@@ -687,19 +812,24 @@ function SpaceScene({
 function PlanetPreview({
   planet,
   autoRotate,
+  isMobile,
 }: {
   planet: PlanetData;
   autoRotate: boolean;
+  isMobile: boolean;
 }) {
   const texture = usePlanetTexture(planet.name);
 
   return (
     <>
-      <ambientLight intensity={0.8} />
+      {/* プレビュー全体の明るさ */}
+      <ambientLight intensity={isMobile ? 1.0 : 0.8} />
 
+      {/* 惑星の正面から光を当てる */}
       <directionalLight
         position={[5, 3, 5]}
-        intensity={2}
+        intensity={isMobile ? 3 : 2}
+        color="#fff5df"
       />
 
       <group rotation={[0.15, 0, 0]}>
@@ -777,16 +907,17 @@ function App() {
   const [simulationTime, setSimulationTime] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [showTimeControl, setShowTimeControl] = useState(false);
-  
+  // 惑星ラベルの表示・非表示
+  const [showPlanetLabels, setShowPlanetLabels] = useState(true);
+
   const simulationSpeed = isPlaying ? timeScale * direction : 0;
   const simulationTimeRef = useRef(0);
   const appRef = useRef<HTMLDivElement>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [captureMode, setCaptureMode] = useState<"space" | "ui">("space");
   const [isCapturing, setIsCapturing] = useState(false);
-  const [showMenu, setShowMenu] = useState(
-    () => window.innerWidth > 700
-  );
+  const [showMenu, setShowMenu] = useState(false);
+  const isMobile = window.innerWidth <= 700;
 
   const jumpToTime = (time: number) => {
     simulationTimeRef.current = time;
@@ -993,6 +1124,7 @@ function App() {
   return (
     <div className="app" ref={appRef}>
       <Canvas
+        dpr={isMobile ? [1, 1.5] : [1, 2]}
         camera={{
           position: [0, 28, 42],
           fov: 60,
@@ -1000,7 +1132,8 @@ function App() {
           far: 500,
         }}
         gl={{ 
-          antialias: true,
+          antialias: !isMobile,
+          powerPreference: "high-performance",
           preserveDrawingBuffer: true,
         }}
       >
@@ -1010,6 +1143,8 @@ function App() {
               onSelectPlanet={setSelectedPlanet}
               timeScale={simulationSpeed}
               simulationTimeRef={simulationTimeRef}
+              isMobile={isMobile}
+              showPlanetLabels={showPlanetLabels}
             />
         </Suspense>
       </Canvas>
@@ -1023,7 +1158,14 @@ function App() {
 
           <button
             className="sidebar-toggle"
-            onClick={() => setShowMenu((prev) => !prev)}
+            onClick={() => {
+              if (showMenu) {
+                // ナビゲーションを閉じるときは時間操作も閉じる
+                setShowTimeControl(false);
+              }
+
+              setShowMenu((prev) => !prev);
+            }}
             aria-label={showMenu ? "メニューを閉じる" : "メニューを開く"}
           >
             {showMenu ? "◀" : "▶"}
@@ -1034,6 +1176,17 @@ function App() {
           <div className="sidebar-content">
             <div className="sidebar-section">
               <h3>🧭 ナビゲーション</h3>
+
+              <button
+                type="button"
+                onClick={() => setShowPlanetLabels((prev) => !prev)}
+                aria-pressed={showPlanetLabels}
+                className="label-toggle-button"
+              >
+                {showPlanetLabels
+                  ? "👁️ 惑星ラベル：ON"
+                  : "🙈 惑星ラベル：OFF"}
+              </button>
 
               <div className="sidebar-section planet-navigation">
                 <h3>🪐 惑星ナビゲーション</h3>
@@ -1139,20 +1292,22 @@ function App() {
           <div className="planet-preview-3d">
             <Canvas
               key={selectedPlanet.name}
+              dpr={isMobile ? [1, 1.25] : [1, 2]}
               camera={{
                 position: [0, 0, selectedPlanet.ring ? 5 : 3.2],
                 fov: 45,
               }}
               gl={{ 
-                antialias: true, 
+                antialias: !isMobile,
                 alpha: true,
-                preserveDrawingBuffer: true,
+                powerPreference: "high-performance",
               }}
             >
               <Suspense fallback={null}>
                 <PlanetPreview
                   planet={selectedPlanet}
                   autoRotate={previewAutoRotate}
+                  isMobile={isMobile}
                 />
               </Suspense>
             </Canvas>
@@ -1210,7 +1365,7 @@ function App() {
         </div>
       )}
 
-      {showTimeControl && (
+      {showMenu && showTimeControl && (
         <div id="time-control-panel" className="time-control-panel">
           <div className="time-control-header">
             <span>⏱️ TIME CONTROL</span>
