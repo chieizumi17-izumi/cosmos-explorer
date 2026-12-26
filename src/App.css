@@ -1290,3 +1290,58 @@ input:focus-visible {
     border-color: rgba(255, 255, 255, 0.2);
   }
 }
+
+/* ========================================
+   Mobile Text Visibility Fix
+======================================== */
+
+@media (max-width: 700px) {
+  /* App header */
+  .app-sidebar .sidebar-header h1 {
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+    opacity: 1;
+  }
+
+  /* Sidebar toggle */
+  .app-sidebar .sidebar-toggle {
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+  }
+
+  /* Planet information panel */
+  .planet-info.planet-bottom-sheet {
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+  }
+
+  /* Planet title */
+  .planet-info.planet-bottom-sheet h2 {
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+    opacity: 1;
+  }
+
+  /* English planet name */
+  .planet-info.planet-bottom-sheet h2 small {
+    color: #94a3b8;
+    -webkit-text-fill-color: #94a3b8;
+  }
+
+  /* Planet description */
+  .planet-info.planet-bottom-sheet .planet-description {
+    color: #cbd5e1;
+    -webkit-text-fill-color: #cbd5e1;
+  }
+
+  /* Planet statistics */
+  .planet-info.planet-bottom-sheet .planet-stats span {
+    color: #94a3b8;
+    -webkit-text-fill-color: #94a3b8;
+  }
+
+  .planet-info.planet-bottom-sheet .planet-stats strong {
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+  }
+}
