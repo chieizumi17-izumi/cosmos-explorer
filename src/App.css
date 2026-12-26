@@ -1,11 +1,11 @@
 /* ========================================
    Cosmos Explorer
-   STEP 13-③ 完成版 CSS
+   Consolidated Styles
 ======================================== */
 
-/* ----------------------------------------
-   1. 基本設定
----------------------------------------- */
+/* ========================================
+   01. Base
+======================================== */
 
 * {
   box-sizing: border-box;
@@ -48,9 +48,16 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* ----------------------------------------
-   2. サイドバー
----------------------------------------- */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   02. Sidebar
+======================================== */
 
 .app-sidebar {
   position: absolute;
@@ -71,11 +78,8 @@ button:disabled {
   -webkit-backdrop-filter: blur(20px);
 
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-
   overflow: hidden;
 }
-
-/* サイドバーヘッダー */
 
 .sidebar-header {
   display: flex;
@@ -84,13 +88,11 @@ button:disabled {
   gap: 12px;
 
   padding: 18px;
-
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .sidebar-header h1 {
   margin: 0 0 6px;
-
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.3px;
@@ -98,23 +100,18 @@ button:disabled {
 
 .sidebar-header p {
   margin: 0;
-
   color: #94a3b8;
   font-size: 12px;
 }
 
-/* 開閉ボタン */
-
 .sidebar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 
   width: 34px;
   height: 34px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
   padding: 0;
 
   background: rgba(255, 255, 255, 0.1);
@@ -134,16 +131,12 @@ button:disabled {
   transform: scale(1.05);
 }
 
-/* サイドバー内容 */
-
 .sidebar-content {
   padding: 16px;
-
-  max-height: calc(100dvh - 150px);
+  max-height: calc(100dvh - 130px);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
-
-/* セクション */
 
 .sidebar-section {
   margin-bottom: 22px;
@@ -155,14 +148,11 @@ button:disabled {
 
 .sidebar-section h3 {
   margin: 0 0 12px;
-
   color: #93c5fd;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.5px;
 }
-
-/* 操作ボタン */
 
 .sidebar-section button,
 .sidebar-section select {
@@ -170,7 +160,6 @@ button:disabled {
 
   width: 100%;
   min-height: 42px;
-
   margin-bottom: 8px;
   padding: 10px 12px;
 
@@ -210,720 +199,13 @@ button:disabled {
 
 .sidebar-section p {
   margin: 6px 0;
-
   color: #cbd5e1;
   font-size: 13px;
   line-height: 1.8;
 }
 
-/* ----------------------------------------
-   3. 惑星情報パネル
----------------------------------------- */
-
-.planet-info {
-  position: absolute;
-  top: 50%;
-  right: 25px;
-  z-index: 30;
-
-  transform: translateY(-50%);
-
-  width: 340px;
-  max-width: calc(100vw - 40px);
-  max-height: calc(100dvh - 50px);
-
-  padding: 26px;
-
-  background: rgba(10, 15, 30, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-
-  color: #ffffff;
-  text-align: left;
-
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-
-  overflow-y: auto;
-}
-
-/* 閉じるボタン */
-
-.planet-close {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  z-index: 2;
-
-  width: 32px;
-  height: 32px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 0;
-
-  background: rgba(255, 255, 255, 0.12);
-  border: none;
-  border-radius: 50%;
-
-  color: #ffffff;
-  font-size: 14px;
-
-  transition:
-    background 0.2s,
-    transform 0.2s;
-}
-
-.planet-close:hover {
-  background: rgba(255, 255, 255, 0.25);
-  transform: rotate(90deg);
-}
-
-/* 惑星名 */
-
-.planet-info h2 {
-  margin: 0 0 15px;
-
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.planet-info h2 small {
-  display: block;
-
-  margin-top: 5px;
-
-  color: #94a3b8;
-  font-size: 14px;
-  font-weight: 400;
-}
-
-/* 惑星説明 */
-
-.planet-description {
-  margin: 0 0 24px;
-
-  color: #cbd5e1;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* 惑星データ */
-
-.planet-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.planet-stats div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  padding: 12px;
-
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
-}
-
-.planet-stats span {
-  color: #94a3b8;
-  font-size: 12px;
-}
-
-.planet-stats strong {
-  color: #ffffff;
-  font-size: 14px;
-  text-align: right;
-  white-space: nowrap;
-}
-
-/* ----------------------------------------
-   4. 3D惑星プレビュー
----------------------------------------- */
-
-.planet-preview-3d {
-  width: 100%;
-  height: 210px;
-
-  margin-bottom: 18px;
-
-  background: radial-gradient(
-    circle at center,
-    rgba(45, 60, 90, 0.45),
-    rgba(5, 10, 20, 0.9)
-  );
-
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-
-  overflow: hidden;
-  cursor: grab;
-}
-
-.planet-preview-3d:active {
-  cursor: grabbing;
-}
-
-.planet-preview-3d canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* プレビュー操作ボタン */
-
-.preview-controls {
-  display: flex;
-  gap: 10px;
-
-  margin-bottom: 20px;
-}
-
-.preview-controls button {
-  flex: 1;
-  min-width: 0;
-
-  padding: 10px 12px;
-
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
-
-  color: #ffffff;
-  font-size: 12px;
-  line-height: 1.5;
-
-  transition:
-    background 0.2s,
-    transform 0.2s;
-}
-
-.preview-controls button:hover {
-  background: rgba(255, 255, 255, 0.18);
-  transform: translateY(-2px);
-}
-
-/* ----------------------------------------
-   5. 時間操作パネル
----------------------------------------- */
-
-.time-control-panel {
-  position: absolute;
-  left: 330px;
-  bottom: 25px;
-  z-index: 45;
-
-  width: 320px;
-  max-width: calc(100vw - 350px);
-  max-height: 65vh;
-
-  padding: 18px;
-
-  background: rgba(10, 15, 30, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 16px;
-
-  color: #ffffff;
-
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-
-  overflow-y: auto;
-}
-
-/* ヘッダー */
-
-.time-control-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-
-  margin-bottom: 18px;
-
-  font-size: 13px;
-  letter-spacing: 0.5px;
-}
-
-.time-control-header strong {
-  color: #4ade80;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-/* 時間操作ボタン */
-
-.time-control-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.time-control-buttons button,
-.time-control-buttons select {
-  min-height: 38px;
-  padding: 9px 11px;
-
-  background: #1e293b;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-
-  color: #ffffff;
-  font-size: 12px;
-  line-height: 1.4;
-
-  cursor: pointer;
-}
-
-.time-control-buttons button {
-  flex: 1 1 auto;
-}
-
-.time-control-buttons select {
-  flex: 1 1 auto;
-  min-width: 100px;
-}
-
-.time-control-buttons button:hover {
-  background: #334155;
-}
-
-.time-control-buttons .play-button {
-  background: #2563eb;
-}
-
-.time-control-buttons .play-button:hover {
-  background: #3b82f6;
-}
-
-/* 速度表示 */
-
-.time-speed-indicator {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-
-  margin-top: 18px;
-  padding-top: 12px;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.time-speed-indicator span {
-  color: #94a3b8;
-  font-size: 12px;
-}
-
-.time-speed-indicator strong {
-  color: #60a5fa;
-  font-size: 16px;
-  white-space: nowrap;
-}
-
-/* ----------------------------------------
-   6. シミュレーションタイムライン
----------------------------------------- */
-
-.simulation-timeline {
-  margin-top: 18px;
-  padding-top: 15px;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.timeline-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-
-  margin-bottom: 12px;
-
-  color: #cbd5e1;
-  font-size: 12px;
-}
-
-.timeline-header strong {
-  color: #facc15;
-  font-size: 14px;
-  text-align: right;
-}
-
-.simulation-timeline input[type="range"] {
-  display: block;
-  width: 100%;
-
-  accent-color: #3b82f6;
-  cursor: pointer;
-}
-
-.timeline-labels {
-  display: flex;
-  justify-content: space-between;
-
-  margin-top: 8px;
-
-  color: #94a3b8;
-  font-size: 11px;
-}
-
-/* 日付選択 */
-
-.date-picker {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-
-  margin-top: 18px;
-}
-
-.date-picker label {
-  color: #94a3b8;
-  font-size: 12px;
-}
-
-.date-picker input {
-  width: 100%;
-  padding: 10px 12px;
-
-  background: #1e293b;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-
-  color: #ffffff;
-  font-size: 14px;
-  color-scheme: dark;
-}
-
-.date-picker input:focus {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-}
-
 /* ========================================
-   宇宙ステータス表示
-======================================== */
-
-.cosmos-status {
-  position: absolute;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  z-index: 15;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-
-  min-width: 240px;
-  max-width: calc(100vw - 40px);
-  padding: 14px 28px;
-
-  background: rgba(5, 10, 22, 0.72);
-  border: 1px solid rgba(255, 200, 100, 0.24);
-  border-radius: 18px;
-
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-
-  box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-
-  color: white;
-  text-align: center;
-  pointer-events: none;
-}
-
-/* EXPLORING */
-.cosmos-status-indicator {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-
-  color: #94a3b8;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 2px;
-}
-
-/* 小さな発光ドット */
-.status-pulse {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #4ade80;
-
-  box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
-
-  animation: statusPulse 2.5s ease-in-out infinite;
-}
-
-@keyframes statusPulse {
-  0%, 100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.35;
-  }
-}
-
-/* メインタイトル */
-.cosmos-status-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-
-  color: #ffcc77;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  white-space: nowrap;
-}
-
-.status-sun {
-  font-size: 22px;
-  color: #ffcc66;
-  text-shadow: 0 0 15px rgba(255, 180, 60, 0.65);
-}
-
-/* サブタイトル */
-.cosmos-status-subtitle {
-  color: #94a3b8;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-/* モバイルではDockの上に配置 */
-@media (max-width: 700px) {
-  .cosmos-status {
-    bottom: calc(102px + env(safe-area-inset-bottom, 0px));
-
-    min-width: 0;
-    width: max-content;
-    max-width: calc(100vw - 30px);
-
-    padding: 9px 16px;
-    gap: 4px;
-    border-radius: 14px;
-  }
-
-  .cosmos-status-title {
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    gap: 6px;
-  }
-
-  .status-sun {
-    font-size: 16px;
-  }
-
-  .cosmos-status-indicator {
-    font-size: 8px;
-  }
-
-  .cosmos-status-subtitle {
-    font-size: 9px;
-    letter-spacing: 0;
-  }
-}
-
-/* 動きを減らす設定 */
-@media (prefers-reduced-motion: reduce) {
-  .status-pulse {
-    animation: none;
-  }
-}
-
-/* ----------------------------------------
-   8. スクロールバー
----------------------------------------- */
-
-.sidebar-content::-webkit-scrollbar,
-.planet-info::-webkit-scrollbar,
-.time-control-panel::-webkit-scrollbar {
-  width: 7px;
-}
-
-.sidebar-content::-webkit-scrollbar-track,
-.planet-info::-webkit-scrollbar-track,
-.time-control-panel::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.sidebar-content::-webkit-scrollbar-thumb,
-.planet-info::-webkit-scrollbar-thumb,
-.time-control-panel::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
-  border-radius: 10px;
-}
-
-/* ----------------------------------------
-   9. フルスクリーン
----------------------------------------- */
-
-.app:fullscreen {
-  width: 100%;
-  height: 100%;
-  background: #02030a;
-}
-
-/* ----------------------------------------
-   10. タブレット対応
----------------------------------------- */
-
-@media (max-width: 1100px) {
-  .app-sidebar {
-    top: 15px;
-    left: 15px;
-    width: 260px;
-  }
-
-  .sidebar-header {
-    padding: 14px;
-  }
-
-  .sidebar-header h1 {
-    font-size: 18px;
-  }
-
-  .time-control-panel {
-    left: 15px;
-    bottom: 15px;
-
-    width: min(320px, calc(100vw - 30px));
-    max-width: calc(100vw - 30px);
-    max-height: 45vh;
-  }
-
-  .planet-info {
-    right: 15px;
-    width: 300px;
-    max-width: calc(100vw - 30px);
-    max-height: 65vh;
-  }
-}
-
-/* ----------------------------------------
-   11. スマートフォン対応
----------------------------------------- */
-
-@media (max-width: 700px) {
-  .app-sidebar {
-    top: 10px;
-    left: 10px;
-
-    width: 240px;
-    max-width: calc(100vw - 20px);
-  }
-
-  .sidebar-header {
-    padding: 12px;
-  }
-
-  .sidebar-header h1 {
-    font-size: 17px;
-  }
-
-  .sidebar-header p {
-    font-size: 11px;
-  }
-
-  .sidebar-content {
-    padding: 12px;
-    max-height: 40vh;
-  }
-
-  .sidebar-section {
-    margin-bottom: 15px;
-  }
-
-  .sidebar-section button,
-  .sidebar-section select {
-    font-size: 13px;
-  }
-
-  .time-control-panel {
-    left: 10px;
-    bottom: 10px;
-
-    width: calc(100vw - 20px);
-    max-width: calc(100vw - 20px);
-    max-height: 38vh;
-
-    padding: 14px;
-  }
-
-  .planet-info {
-    top: auto;
-    right: 10px;
-    bottom: 60px;
-
-    transform: none;
-
-    width: min(300px, calc(100vw - 20px));
-    max-width: calc(100vw - 20px);
-    max-height: 45vh;
-
-    padding: 18px;
-  }
-
-  .planet-info h2 {
-    font-size: 24px;
-  }
-
-  .planet-preview-3d {
-    height: 170px;
-  }
-
-  .preview-controls {
-    flex-wrap: wrap;
-  }
-
-  .bottom-label {
-    bottom: 8px;
-    padding: 8px 15px;
-    font-size: 11px;
-    letter-spacing: 2px;
-  }
-}
-
-/* ----------------------------------------
-   12. アクセシビリティ
----------------------------------------- */
-
-button:focus-visible,
-select:focus-visible,
-input:focus-visible {
-  outline: 2px solid #60a5fa;
-  outline-offset: 3px;
-}
-
-/* 動きを減らす設定 */
-@media (prefers-reduced-motion: reduce) {
-  .sidebar-toggle,
-  .sidebar-section button,
-  .planet-close,
-  .preview-controls button {
-    transition: none;
-  }
-}
-
-/* ========================================
-   STEP 13-④ 惑星ナビゲーション
+   03. Planet Navigation
 ======================================== */
 
 .planet-navigation-list {
@@ -932,7 +214,6 @@ input:focus-visible {
   gap: 6px;
 }
 
-/* 惑星選択ボタン */
 .sidebar-section .planet-nav-button {
   display: flex;
   align-items: center;
@@ -956,14 +237,12 @@ input:focus-visible {
     transform 0.2s;
 }
 
-/* ホバー */
 .sidebar-section .planet-nav-button:hover {
   background: rgba(59, 130, 246, 0.18);
   border-color: rgba(96, 165, 250, 0.35);
   transform: translateX(3px);
 }
 
-/* 選択中 */
 .sidebar-section .planet-nav-button.active {
   background: rgba(59, 130, 246, 0.25);
   border-color: #60a5fa;
@@ -973,13 +252,10 @@ input:focus-visible {
     0 0 15px rgba(59, 130, 246, 0.1);
 }
 
-/* 惑星の色 */
 .planet-nav-dot {
   flex-shrink: 0;
-
   width: 18px;
   height: 18px;
-
   border-radius: 50%;
 
   box-shadow:
@@ -987,13 +263,11 @@ input:focus-visible {
     0 0 10px rgba(255, 255, 255, 0.1);
 }
 
-/* 惑星名 */
 .planet-nav-name {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-
   flex: 1;
+  gap: 2px;
   min-width: 0;
 }
 
@@ -1007,7 +281,6 @@ input:focus-visible {
   font-size: 11px;
 }
 
-/* 右側の矢印 */
 .planet-nav-arrow {
   color: #64748b;
   font-size: 22px;
@@ -1018,450 +291,8 @@ input:focus-visible {
   color: #93c5fd;
 }
 
-/* キーボード操作 */
-.planet-nav-button:focus-visible {
-  outline: 2px solid #60a5fa;
-  outline-offset: 2px;
-}
-
-.sidebar-content {
-  max-height: calc(100dvh - 130px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-@media (max-width: 700px) {
-  .sidebar-content {
-    max-height: 55dvh;
-  }
-}
-
 /* ========================================
-   STEP 13-⑤ モバイル惑星ナビゲーション
-======================================== */
-
-/* PCでは非表示 */
-.mobile-planet-nav {
-  display: none;
-}
-
-/* スマートフォン */
-@media (max-width: 700px) {
-  .mobile-planet-nav {
-    position: absolute;
-    left: 10px;
-    right: 10px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    z-index: 60;
-
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    padding: 10px;
-
-    background: rgba(8, 14, 28, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 18px;
-
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-
-    box-shadow:
-      0 15px 40px rgba(0, 0, 0, 0.5);
-  }
-
-  .mobile-planet-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .mobile-planet-button {
-    flex: 0 0 auto;
-
-    min-width: 64px;
-    min-height: 58px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-
-    padding: 8px 10px;
-
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 12px;
-
-    color: #cbd5e1;
-    font-size: 11px;
-    white-space: nowrap;
-
-    transition:
-      background 0.2s,
-      border-color 0.2s,
-      transform 0.2s;
-  }
-
-  .mobile-planet-button.active {
-    background: rgba(59, 130, 246, 0.22);
-    border-color: rgba(96, 165, 250, 0.55);
-    color: #ffffff;
-  }
-
-  .mobile-planet-button:active {
-    transform: scale(0.94);
-  }
-
-  .mobile-planet-icon {
-    font-size: 23px;
-    line-height: 1;
-  }
-
-  .mobile-planet-dot {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-
-    box-shadow:
-      inset -6px -3px 7px rgba(0, 0, 0, 0.45),
-      0 0 12px rgba(255, 255, 255, 0.12);
-  }
-}
-
-@media (max-width: 700px) {
-  /* 惑星情報はDockより上に表示 */
-  .planet-info {
-    top: auto;
-    bottom: calc(185px + env(safe-area-inset-bottom, 0px));
-    right: 10px;
-    left: 10px;
-
-    transform: none;
-
-    width: auto;
-    max-width: none;
-    max-height: 42dvh;
-
-    padding: 16px;
-    z-index: 50;
-  }
-
-  /* 時間操作もDockより上に配置 */
-  .time-control-panel {
-    left: 10px;
-    right: 10px;
-    bottom: calc(185px + env(safe-area-inset-bottom, 0px));
-
-    width: auto;
-    max-width: none;
-    max-height: 42dvh;
-
-    z-index: 45;
-  }
-
-  /* サイドバーは上部にコンパクトに表示 */
-  .app-sidebar {
-    top: 10px;
-    left: 10px;
-
-    width: min(250px, calc(100vw - 20px));
-  }
-
-  .sidebar-content {
-    max-height: 38dvh;
-  }
-}
-
-@media (max-width: 700px) {
-  /* サイドバーを小さくする */
-  .app-sidebar {
-    top: 10px;
-    left: 10px;
-
-    width: auto;
-    max-width: calc(100vw - 20px);
-    border-radius: 14px;
-  }
-
-  /* ヘッダーをコンパクトに */
-  .sidebar-header {
-    padding: 10px;
-    gap: 8px;
-  }
-
-  .sidebar-header h1 {
-    font-size: 13px;
-    margin: 0;
-  }
-
-  .sidebar-header p {
-    display: none;
-  }
-
-  /* メニューの中身 */
-  .sidebar-content {
-    max-height: 45dvh;
-    padding: 10px;
-  }
-
-  /* ボタン */
-  .sidebar-toggle {
-    width: 28px;
-    height: 28px;
-    font-size: 12px;
-  }
-}
-.cosmos-status-title {
-  white-space: nowrap;
-}
-
-.cosmos-status-subtitle {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 700px) {
-  .cosmos-status {
-    width: max-content;
-    max-width: calc(100vw - 20px);
-    padding: 8px 10px;
-  }
-
-  .cosmos-status-title {
-    font-size: 11px;
-    letter-spacing: 1px;
-  }
-
-  .cosmos-status-subtitle {
-    font-size: 8px;
-    text-align: center;
-  }
-}
-@media (max-width: 240px) {
-  .cosmos-status-title {
-    font-size: 10px;
-    letter-spacing: 0.5px;
-  }
-
-  .status-sun {
-    font-size: 13px;
-  }
-
-  .cosmos-status-subtitle {
-    display: none;
-  }
-
-  .mobile-planet-button {
-    min-width: 55px;
-    padding: 6px;
-  }
-
-  .mobile-planet-nav {
-    gap: 5px;
-    padding: 6px;
-  }
-}
-/* ========================================
-   STEP 13-⑥ 惑星情報ボトムシート
-======================================== */
-
-/* PCではハンドルを非表示 */
-.sheet-drag-area {
-  display: none;
-}
-
-/* スマートフォン専用 */
-@media (max-width: 700px) {
-  .planet-bottom-sheet {
-    position: absolute;
-
-    top: auto;
-    left: 8px;
-    right: 8px;
-
-    /* 惑星Dockの上に配置 */
-    bottom: calc(
-      100px + env(safe-area-inset-bottom, 0px)
-    );
-
-    width: auto;
-    max-width: none;
-    max-height: min(62dvh, 540px);
-
-    padding: 8px 16px 20px;
-
-    border-radius: 22px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-
-    background: rgba(10, 17, 34, 0.97);
-
-    box-shadow:
-      0 -12px 50px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-
-    transform: translateY(var(--sheet-drag-y, 0px));
-
-    z-index: 55;
-
-    overflow-y: auto;
-
-    animation: sheetSlideIn 0.3s ease-out;
-  }
-
-  /* スワイプ用エリア */
-  .sheet-drag-area {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    height: 35px;
-    margin: -8px 30px 10px;
-
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-  }
-
-  .sheet-drag-area:active {
-    cursor: grabbing;
-  }
-
-  /* ハンドル */
-  .sheet-handle {
-    width: 44px;
-    height: 5px;
-
-    background: rgba(148, 163, 184, 0.6);
-    border-radius: 10px;
-  }
-
-  /* 閉じるボタン */
-  .planet-bottom-sheet .planet-close {
-    top: 12px;
-    right: 12px;
-  }
-
-  /* 惑星プレビュー */
-  .planet-bottom-sheet .planet-preview-3d {
-    height: 190px;
-    margin-bottom: 14px;
-  }
-
-  /* 惑星名 */
-  .planet-bottom-sheet h2 {
-    font-size: 23px;
-    margin-bottom: 10px;
-  }
-
-  /* 説明文 */
-  .planet-bottom-sheet .planet-description {
-    font-size: 13px;
-    line-height: 1.7;
-    margin-bottom: 15px;
-  }
-
-  /* データ */
-  .planet-bottom-sheet .planet-stats {
-    gap: 8px;
-  }
-
-  .planet-bottom-sheet .planet-stats div {
-    padding: 10px;
-  }
-
-  /* 登場アニメーション */
-  @keyframes sheetSlideIn {
-    from {
-      opacity: 0;
-      translate: 0 35px;
-    }
-
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
-  }
-}
-
-/* 小さいスマートフォン */
-@media (max-width: 360px) {
-  .planet-bottom-sheet {
-    left: 6px;
-    right: 6px;
-
-    padding: 8px 12px 16px;
-    max-height: 58dvh;
-  }
-
-  .planet-bottom-sheet .planet-preview-3d {
-    height: 150px;
-  }
-
-  .planet-bottom-sheet h2 {
-    font-size: 20px;
-  }
-}
-
-/* アニメーション軽減 */
-@media (prefers-reduced-motion: reduce) {
-  .planet-bottom-sheet {
-    animation: none;
-  }
-}
-
-/* ========================================
-   STEP 14-③ モバイルUI最終調整
-======================================== */
-
-@media (max-width: 700px) {
-  /* 惑星Dockの操作性 */
-  .mobile-planet-nav {
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .mobile-planet-button {
-    scroll-snap-align: center;
-    touch-action: manipulation;
-  }
-
-  /* ボトムシート */
-  .planet-bottom-sheet {
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* サイドバー */
-  .app-sidebar {
-    max-height: calc(100dvh - 20px);
-  }
-
-  /* ステータス表示 */
-  .cosmos-status {
-    pointer-events: none;
-  }
-}
-
-/* 小さなスマートフォン */
-@media (max-width: 360px) {
-  .mobile-planet-button {
-    min-width: 56px;
-  }
-
-  .cosmos-status {
-    padding: 8px 12px;
-  }
-}
-/* ========================================
-   STEP 14-③ 3D惑星ラベル
+   04. Planet Label
 ======================================== */
 
 .planet-label {
@@ -1504,9 +335,7 @@ input:focus-visible {
   background: rgba(37, 99, 235, 0.35);
   border-color: #60a5fa;
   color: #ffffff;
-
-  box-shadow:
-    0 0 15px rgba(59, 130, 246, 0.35);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.35);
 }
 
 .planet-label-dot {
@@ -1522,17 +351,8 @@ input:focus-visible {
   box-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
 }
 
-/* スマホ */
-@media (max-width: 700px) {
-  .planet-label {
-    padding: 5px 8px;
-    font-size: 11px;
-    gap: 5px;
-  }
-}
 /* ========================================
-   Planet Label Toggle Button
-   STEP 14-03
+   05. Label Toggle Button
 ======================================== */
 
 .sidebar-section .label-toggle-button {
@@ -1553,11 +373,9 @@ input:focus-visible {
   font-weight: 600;
   text-align: center;
 
-  cursor: pointer;
-
   transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
+    background 0.2s,
+    border-color 0.2s;
 }
 
 .sidebar-section .label-toggle-button:hover {
@@ -1570,39 +388,560 @@ input:focus-visible {
   border-color: #60a5fa;
 }
 
-.sidebar-section .label-toggle-button:focus-visible {
-  outline: 2px solid #93c5fd;
-  outline-offset: 2px;
-}
 /* ========================================
-   STEP 14-06 Mobile UI
+   06. Planet Information
+======================================== */
+
+.planet-info {
+  position: absolute;
+  top: 50%;
+  right: 25px;
+  z-index: 30;
+
+  transform: translateY(-50%);
+
+  width: 340px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100dvh - 50px);
+  padding: 26px;
+
+  background: rgba(10, 15, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+
+  color: #ffffff;
+  text-align: left;
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+}
+
+.planet-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  border-radius: 50%;
+
+  color: #ffffff;
+  font-size: 14px;
+
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.planet-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg);
+}
+
+.planet-info h2 {
+  margin: 0 0 15px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.planet-info h2 small {
+  display: block;
+  margin-top: 5px;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.planet-description {
+  margin: 0 0 24px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.planet-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.planet-stats div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+}
+
+.planet-stats span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.planet-stats strong {
+  color: #ffffff;
+  font-size: 14px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   07. Planet Preview
+======================================== */
+
+.planet-preview-3d {
+  width: 100%;
+  height: 210px;
+  margin-bottom: 18px;
+
+  background: radial-gradient(
+    circle at center,
+    rgba(45, 60, 90, 0.45),
+    rgba(5, 10, 20, 0.9)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+
+  overflow: hidden;
+  cursor: grab;
+}
+
+.planet-preview-3d:active {
+  cursor: grabbing;
+}
+
+.preview-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.preview-controls button {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.5;
+
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.preview-controls button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   08. Time Control
+======================================== */
+
+.time-control-panel {
+  position: absolute;
+  left: 330px;
+  bottom: 25px;
+  z-index: 45;
+
+  width: 320px;
+  max-width: calc(100vw - 350px);
+  max-height: 65vh;
+  padding: 18px;
+
+  background: rgba(10, 15, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+
+  color: #ffffff;
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+}
+
+.time-control-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.time-control-header strong {
+  color: #4ade80;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.time-control-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.time-control-buttons button,
+.time-control-buttons select {
+  flex: 1 1 auto;
+  min-height: 38px;
+  padding: 9px 11px;
+
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.time-control-buttons select {
+  min-width: 100px;
+}
+
+.time-control-buttons button:hover {
+  background: #334155;
+}
+
+.time-control-buttons .play-button {
+  background: #2563eb;
+}
+
+.time-control-buttons .play-button:hover {
+  background: #3b82f6;
+}
+
+.time-speed-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.time-speed-indicator span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.time-speed-indicator strong {
+  color: #60a5fa;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+/* ========================================
+   09. Simulation Timeline
+======================================== */
+
+.simulation-timeline {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.timeline-header strong {
+  color: #facc15;
+  font-size: 14px;
+  text-align: right;
+}
+
+.simulation-timeline input[type="range"] {
+  display: block;
+  width: 100%;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.date-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.date-picker label {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.date-picker input {
+  width: 100%;
+  padding: 10px 12px;
+
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+
+  color: #ffffff;
+  font-size: 14px;
+  color-scheme: dark;
+}
+
+/* ========================================
+   10. Cosmos Status
+======================================== */
+
+.cosmos-status {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 15;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  min-width: 240px;
+  max-width: calc(100vw - 40px);
+  padding: 14px 28px;
+
+  background: rgba(5, 10, 22, 0.72);
+  border: 1px solid rgba(255, 200, 100, 0.24);
+  border-radius: 18px;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  color: #ffffff;
+  text-align: center;
+  pointer-events: none;
+}
+
+.cosmos-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.status-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
+  animation: statusPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.cosmos-status-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  color: #ffcc77;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.status-sun {
+  font-size: 22px;
+  color: #ffcc66;
+  text-shadow: 0 0 15px rgba(255, 180, 60, 0.65);
+}
+
+.cosmos-status-subtitle {
+  color: #94a3b8;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   11. Mobile Navigation
+======================================== */
+
+.mobile-planet-nav {
+  display: none;
+}
+
+/* ========================================
+   12. Bottom Sheet
+======================================== */
+
+.sheet-drag-area {
+  display: none;
+}
+
+/* ========================================
+   13. Scrollbars
+======================================== */
+
+.sidebar-content::-webkit-scrollbar,
+.planet-info::-webkit-scrollbar,
+.time-control-panel::-webkit-scrollbar {
+  width: 7px;
+}
+
+.sidebar-content::-webkit-scrollbar-track,
+.planet-info::-webkit-scrollbar-track,
+.time-control-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb,
+.planet-info::-webkit-scrollbar-thumb,
+.time-control-panel::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 10px;
+}
+
+/* ========================================
+   14. Fullscreen
+======================================== */
+
+.app:fullscreen {
+  width: 100%;
+  height: 100%;
+  background: #02030a;
+}
+
+/* ========================================
+   15. Tablet
+======================================== */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .app-sidebar {
+    top: 15px;
+    left: 15px;
+    width: 260px;
+  }
+
+  .sidebar-header {
+    padding: 14px;
+  }
+
+  .sidebar-header h1 {
+    font-size: 18px;
+  }
+
+  .time-control-panel {
+    left: 15px;
+    bottom: 15px;
+
+    width: min(320px, calc(100vw - 30px));
+    max-width: calc(100vw - 30px);
+    max-height: 45vh;
+  }
+
+  .planet-info {
+    right: 15px;
+    width: 300px;
+    max-width: calc(100vw - 30px);
+    max-height: 65vh;
+  }
+}
+
+/* ========================================
+   16. Mobile
 ======================================== */
 
 @media (max-width: 700px) {
+
   /* Sidebar */
+
   .app-sidebar {
     top: 12px;
     left: 12px;
+
     width: auto;
     max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 20px);
+
     border-radius: 16px;
   }
 
-  /* Header */
   .sidebar-header {
     padding: 12px 14px;
     gap: 12px;
   }
 
-  /* App title */
   .sidebar-header h1 {
+    margin: 0;
     font-size: 16px;
     font-weight: 700;
     line-height: 1.3;
     white-space: nowrap;
   }
 
-  /* Toggle button */
+  .sidebar-header p {
+    display: none;
+  }
+
   .sidebar-toggle {
     width: 40px;
     height: 40px;
@@ -1610,60 +949,315 @@ input:focus-visible {
 
     font-size: 18px;
     font-weight: 700;
-
     border-radius: 12px;
   }
 
-  /* Hide subtitle */
-  .sidebar-header p {
+  .sidebar-content {
+    padding: 10px;
+    max-height: 45dvh;
+  }
+
+  .sidebar-section {
+    margin-bottom: 15px;
+  }
+
+  .sidebar-section button,
+  .sidebar-section select {
+    font-size: 13px;
+  }
+
+  /* Planet Labels */
+
+  .planet-label {
+    padding: 5px 8px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  /* Mobile Dock */
+
+  .mobile-planet-nav {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px;
+
+    background: rgba(8, 14, 28, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-planet-nav::-webkit-scrollbar {
     display: none;
   }
-}
-/* ========================================
-   Mobile Cosmos Status
-======================================== */
 
-@media (max-width: 700px) {
-  .cosmos-status {
+  .mobile-planet-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    gap: 7px;
+
+    min-width: 64px;
+    min-height: 58px;
+    padding: 8px 10px;
+
     background: transparent;
-    border: none;
-    border-radius: 0;
+    border: 1px solid transparent;
+    border-radius: 12px;
 
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    color: #cbd5e1;
+    font-size: 11px;
+    white-space: nowrap;
 
-    box-shadow: none;
+    scroll-snap-align: center;
+    touch-action: manipulation;
 
-    padding: 6px 10px;
+    transition:
+      background 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
   }
 
-  .cosmos-status-title {
-    color: #ffcc77;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-
-    text-shadow: 0 0 12px rgba(255, 180, 60, 0.35);
+  .mobile-planet-button.active {
+    background: rgba(59, 130, 246, 0.22);
+    border-color: rgba(96, 165, 250, 0.55);
+    color: #ffffff;
   }
 
-  .cosmos-status-indicator {
-    font-size: 9px;
-    letter-spacing: 2px;
+  .mobile-planet-button:active {
+    transform: scale(0.94);
   }
 
-  .cosmos-status-subtitle {
-    font-size: 9px;
-    color: #94a3b8;
+  .mobile-planet-icon {
+    font-size: 23px;
+    line-height: 1;
+  }
+
+  .mobile-planet-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+
+    box-shadow:
+      inset -6px -3px 7px rgba(0, 0, 0, 0.45),
+      0 0 12px rgba(255, 255, 255, 0.12);
+  }
+
+  /* Planet Bottom Sheet */
+
+  .planet-info.planet-bottom-sheet {
+    position: absolute;
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+    z-index: 55;
+
+    transform: translateY(var(--sheet-drag-y, 0px));
+
+    width: auto;
+    max-width: none;
+    max-height: min(62dvh, 540px);
+    padding: 8px 16px 20px;
+
+    background: rgba(10, 17, 34, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    box-shadow:
+      0 -12px 50px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    animation: sheetSlideIn 0.3s ease-out;
+  }
+
+  .sheet-drag-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 35px;
+    margin: -8px 30px 10px;
+
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .sheet-drag-area:active {
+    cursor: grabbing;
+  }
+
+  .sheet-handle {
+    width: 44px;
+    height: 5px;
+    background: rgba(148, 163, 184, 0.6);
+    border-radius: 10px;
+  }
+
+  .planet-bottom-sheet .planet-close {
+    top: 12px;
+    right: 12px;
+  }
+
+  .planet-bottom-sheet .planet-preview-3d {
+    height: 190px;
+    margin-bottom: 14px;
+  }
+
+  .planet-bottom-sheet h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+  }
+
+  .planet-bottom-sheet .planet-description {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+  }
+
+  .planet-bottom-sheet .planet-stats {
+    gap: 8px;
+  }
+
+  .planet-bottom-sheet .planet-stats div {
+    padding: 10px;
+  }
+
+  .preview-controls {
+    flex-wrap: wrap;
+  }
+
+  /* Time Control */
+
+  .time-control-panel {
+    left: 10px;
+    right: 10px;
+    bottom: calc(185px + env(safe-area-inset-bottom, 0px));
+
+    width: auto;
+    max-width: none;
+    max-height: 42dvh;
+    padding: 14px;
+    z-index: 45;
+  }
+
+  /* Hide Status on Mobile */
+
+  .cosmos-status {
+    display: none;
+  }
+
+  /* Bottom Sheet Animation */
+
+  @keyframes sheetSlideIn {
+    from {
+      opacity: 0;
+      translate: 0 35px;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
 }
 
 /* ========================================
-   Hide Cosmos Status on Mobile
+   17. Small Mobile
 ======================================== */
 
-@media (max-width: 700px) {
-  .cosmos-status {
-    display: none;
+@media (max-width: 360px) {
+  .planet-info.planet-bottom-sheet {
+    left: 6px;
+    right: 6px;
+    max-height: 58dvh;
+    padding: 8px 12px 16px;
+  }
+
+  .planet-bottom-sheet .planet-preview-3d {
+    height: 150px;
+  }
+
+  .planet-bottom-sheet h2 {
+    font-size: 20px;
+  }
+
+  .mobile-planet-button {
+    min-width: 56px;
   }
 }
 
+@media (max-width: 240px) {
+  .mobile-planet-button {
+    min-width: 55px;
+    padding: 6px;
+  }
+
+  .mobile-planet-nav {
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .sidebar-header {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .sidebar-header h1 {
+    font-size: 13px;
+  }
+
+  .sidebar-toggle {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+}
+
+/* ========================================
+   18. Reduced Motion
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .status-pulse,
+  .planet-bottom-sheet {
+    animation: none;
+  }
+
+  .sidebar-toggle,
+  .sidebar-section button,
+  .planet-close,
+  .preview-controls button,
+  .planet-label,
+  .mobile-planet-button {
+    transition: none;
+  }
+}
