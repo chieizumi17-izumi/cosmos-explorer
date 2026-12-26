@@ -1,6 +1,7 @@
 /* ========================================
    Cosmos Explorer
-   Consolidated Styles
+   STEP 15-03
+   Complete Styles
 ======================================== */
 
 /* ========================================
@@ -11,14 +12,27 @@
   box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
 .app {
   position: relative;
+
   width: 100%;
   height: 100vh;
   height: 100dvh;
+
   overflow: hidden;
+
   background: #02030a;
   color: #ffffff;
+
   font-family:
     -apple-system,
     BlinkMacSystemFont,
@@ -61,6 +75,7 @@ input:focus-visible {
 
 .app-sidebar {
   position: absolute;
+
   top: 20px;
   left: 20px;
   z-index: 40;
@@ -68,7 +83,8 @@ input:focus-visible {
   width: 290px;
   max-width: calc(100vw - 40px);
 
-  background: rgba(8, 14, 28, 0.9);
+  background: rgba(8, 14, 28, 0.94);
+
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 18px;
 
@@ -77,7 +93,9 @@ input:focus-visible {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35);
+
   overflow: hidden;
 }
 
@@ -85,14 +103,20 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
 
+  gap: 12px;
   padding: 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.1);
 }
 
 .sidebar-header h1 {
   margin: 0 0 6px;
+
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.3px;
@@ -100,6 +124,7 @@ input:focus-visible {
 
 .sidebar-header p {
   margin: 0;
+
   color: #94a3b8;
   font-size: 12px;
 }
@@ -108,17 +133,22 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
+
   flex-shrink: 0;
 
   width: 34px;
   height: 34px;
+
   padding: 0;
 
   background: rgba(255, 255, 255, 0.1);
+
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 9px;
 
   color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
   font-size: 14px;
 
   transition:
@@ -133,7 +163,9 @@ input:focus-visible {
 
 .sidebar-content {
   padding: 16px;
+
   max-height: calc(100dvh - 130px);
+
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -148,7 +180,9 @@ input:focus-visible {
 
 .sidebar-section h3 {
   margin: 0 0 12px;
+
   color: #93c5fd;
+
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -160,14 +194,18 @@ input:focus-visible {
 
   width: 100%;
   min-height: 42px;
+
   margin-bottom: 8px;
   padding: 10px 12px;
 
   background: rgba(255, 255, 255, 0.07);
+
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px;
 
   color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
   font-size: 14px;
   line-height: 1.5;
   text-align: left;
@@ -181,15 +219,12 @@ input:focus-visible {
 .sidebar-section button:hover:not(:disabled) {
   background: rgba(59, 130, 246, 0.25);
   border-color: rgba(96, 165, 250, 0.4);
+
   transform: translateX(2px);
 }
 
 .sidebar-section button:active {
   transform: scale(0.98);
-}
-
-.sidebar-section select {
-  cursor: pointer;
 }
 
 .sidebar-section select option {
@@ -199,7 +234,9 @@ input:focus-visible {
 
 .sidebar-section p {
   margin: 6px 0;
+
   color: #cbd5e1;
+
   font-size: 13px;
   line-height: 1.8;
 }
@@ -217,14 +254,17 @@ input:focus-visible {
 .sidebar-section .planet-nav-button {
   display: flex;
   align-items: center;
+
   gap: 12px;
 
   width: 100%;
   min-height: 52px;
+
   margin: 0;
   padding: 10px 12px;
 
   background: rgba(255, 255, 255, 0.04);
+
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
 
@@ -240,6 +280,7 @@ input:focus-visible {
 .sidebar-section .planet-nav-button:hover {
   background: rgba(59, 130, 246, 0.18);
   border-color: rgba(96, 165, 250, 0.35);
+
   transform: translateX(3px);
 }
 
@@ -254,8 +295,10 @@ input:focus-visible {
 
 .planet-nav-dot {
   flex-shrink: 0;
+
   width: 18px;
   height: 18px;
+
   border-radius: 50%;
 
   box-shadow:
@@ -266,9 +309,11 @@ input:focus-visible {
 .planet-nav-name {
   display: flex;
   flex-direction: column;
+
   flex: 1;
-  gap: 2px;
   min-width: 0;
+
+  gap: 2px;
 }
 
 .planet-nav-name strong {
@@ -298,23 +343,28 @@ input:focus-visible {
 .planet-label {
   display: flex;
   align-items: center;
-  gap: 6px;
 
+  gap: 6px;
   padding: 6px 10px;
 
   background: rgba(8, 15, 30, 0.78);
+
   border: 1px solid rgba(148, 163, 184, 0.3);
   border-radius: 20px;
 
   color: #e2e8f0;
+  -webkit-text-fill-color: #e2e8f0;
+
   font-size: 12px;
   font-weight: 600;
+
   white-space: nowrap;
 
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.3);
 
   cursor: pointer;
   user-select: none;
@@ -328,31 +378,42 @@ input:focus-visible {
 .planet-label:hover {
   background: rgba(37, 99, 235, 0.3);
   border-color: #60a5fa;
+
   transform: translateY(-2px);
 }
 
 .planet-label.selected {
   background: rgba(37, 99, 235, 0.35);
   border-color: #60a5fa;
+
   color: #ffffff;
-  box-shadow: 0 0 15px rgba(59, 130, 246, 0.35);
+  -webkit-text-fill-color: #ffffff;
+
+  box-shadow:
+    0 0 15px rgba(59, 130, 246, 0.35);
 }
 
 .planet-label-dot {
   width: 6px;
   height: 6px;
+
   border-radius: 50%;
+
   background: #60a5fa;
-  box-shadow: 0 0 8px rgba(96, 165, 250, 0.7);
+
+  box-shadow:
+    0 0 8px rgba(96, 165, 250, 0.7);
 }
 
 .planet-label.selected .planet-label-dot {
   background: #facc15;
-  box-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+
+  box-shadow:
+    0 0 10px rgba(250, 204, 21, 0.8);
 }
 
 /* ========================================
-   05. Label Toggle Button
+   05. Label Toggle
 ======================================== */
 
 .sidebar-section .label-toggle-button {
@@ -362,15 +423,18 @@ input:focus-visible {
 
   width: 100%;
   min-height: 42px;
+
   padding: 10px 12px;
 
   background: rgba(59, 130, 246, 0.12);
+
   border: 1px solid rgba(96, 165, 250, 0.25);
   border-radius: 10px;
 
   color: #dbeafe;
   font-size: 13px;
   font-weight: 600;
+
   text-align: center;
 
   transition:
@@ -394,6 +458,7 @@ input:focus-visible {
 
 .planet-info {
   position: absolute;
+
   top: 50%;
   right: 25px;
   z-index: 30;
@@ -403,24 +468,31 @@ input:focus-visible {
   width: 340px;
   max-width: calc(100vw - 40px);
   max-height: calc(100dvh - 50px);
+
   padding: 26px;
 
-  background: rgba(10, 15, 30, 0.9);
+  background: rgba(10, 15, 30, 0.94);
+
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 20px;
 
   color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
   text-align: left;
 
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5);
+
   overflow-y: auto;
 }
 
 .planet-close {
   position: absolute;
+
   top: 15px;
   right: 15px;
   z-index: 2;
@@ -431,13 +503,17 @@ input:focus-visible {
 
   width: 32px;
   height: 32px;
+
   padding: 0;
 
   background: rgba(255, 255, 255, 0.12);
+
   border: none;
   border-radius: 50%;
 
   color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
   font-size: 14px;
 
   transition:
@@ -452,21 +528,32 @@ input:focus-visible {
 
 .planet-info h2 {
   margin: 0 0 15px;
+
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
   font-size: 28px;
   font-weight: 700;
 }
 
 .planet-info h2 small {
   display: block;
+
   margin-top: 5px;
+
   color: #94a3b8;
+  -webkit-text-fill-color: #94a3b8;
+
   font-size: 14px;
   font-weight: 400;
 }
 
 .planet-description {
   margin: 0 0 24px;
+
   color: #cbd5e1;
+  -webkit-text-fill-color: #cbd5e1;
+
   font-size: 14px;
   line-height: 1.8;
 }
@@ -474,6 +561,7 @@ input:focus-visible {
 .planet-stats {
   display: flex;
   flex-direction: column;
+
   gap: 10px;
 }
 
@@ -481,22 +569,28 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
 
+  gap: 12px;
   padding: 12px;
+
   background: rgba(255, 255, 255, 0.06);
   border-radius: 10px;
 }
 
 .planet-stats span {
   color: #94a3b8;
+  -webkit-text-fill-color: #94a3b8;
+
   font-size: 12px;
 }
 
 .planet-stats strong {
   color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
   font-size: 14px;
   text-align: right;
+
   overflow-wrap: anywhere;
 }
 
@@ -507,6 +601,7 @@ input:focus-visible {
 .planet-preview-3d {
   width: 100%;
   height: 210px;
+
   margin-bottom: 18px;
 
   background: radial-gradient(
@@ -528,6 +623,7 @@ input:focus-visible {
 
 .preview-controls {
   display: flex;
+
   gap: 10px;
   margin-bottom: 20px;
 }
@@ -535,13 +631,17 @@ input:focus-visible {
 .preview-controls button {
   flex: 1;
   min-width: 0;
+
   padding: 10px 12px;
 
   background: rgba(255, 255, 255, 0.08);
+
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 10px;
 
   color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
   font-size: 12px;
   line-height: 1.5;
 
@@ -556,11 +656,12 @@ input:focus-visible {
 }
 
 /* ========================================
-   08. Time Control
+   08. Detailed Time Control
 ======================================== */
 
 .time-control-panel {
   position: absolute;
+
   left: 330px;
   bottom: 25px;
   z-index: 45;
@@ -568,18 +669,23 @@ input:focus-visible {
   width: 320px;
   max-width: calc(100vw - 350px);
   max-height: 65vh;
+
   padding: 18px;
 
-  background: rgba(10, 15, 30, 0.9);
+  background: rgba(10, 15, 30, 0.94);
+
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 16px;
 
   color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
 
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.4);
+
   overflow-y: auto;
 }
 
@@ -587,6 +693,7 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 10px;
   margin-bottom: 18px;
 
@@ -596,6 +703,8 @@ input:focus-visible {
 
 .time-control-header strong {
   color: #4ade80;
+  -webkit-text-fill-color: #4ade80;
+
   font-size: 12px;
   white-space: nowrap;
 }
@@ -603,23 +712,27 @@ input:focus-visible {
 .time-control-buttons {
   display: flex;
   flex-wrap: wrap;
+
   gap: 8px;
 }
 
 .time-control-buttons button,
 .time-control-buttons select {
   flex: 1 1 auto;
+
   min-height: 38px;
   padding: 9px 11px;
 
   background: #1e293b;
+
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
 
   color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
   font-size: 12px;
   line-height: 1.4;
-  cursor: pointer;
 }
 
 .time-control-buttons select {
@@ -642,20 +755,27 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 10px;
 
   margin-top: 18px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.1);
 }
 
 .time-speed-indicator span {
   color: #94a3b8;
+  -webkit-text-fill-color: #94a3b8;
+
   font-size: 12px;
 }
 
 .time-speed-indicator strong {
   color: #60a5fa;
+  -webkit-text-fill-color: #60a5fa;
+
   font-size: 16px;
   white-space: nowrap;
 }
@@ -667,13 +787,16 @@ input:focus-visible {
 .simulation-timeline {
   margin-top: 18px;
   padding-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.12);
 }
 
 .timeline-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 10px;
   margin-bottom: 12px;
 
@@ -683,20 +806,25 @@ input:focus-visible {
 
 .timeline-header strong {
   color: #facc15;
+  -webkit-text-fill-color: #facc15;
+
   font-size: 14px;
   text-align: right;
 }
 
 .simulation-timeline input[type="range"] {
   display: block;
+
   width: 100%;
   accent-color: #3b82f6;
+
   cursor: pointer;
 }
 
 .timeline-labels {
   display: flex;
   justify-content: space-between;
+
   margin-top: 8px;
 
   color: #94a3b8;
@@ -706,6 +834,7 @@ input:focus-visible {
 .date-picker {
   display: flex;
   flex-direction: column;
+
   gap: 8px;
   margin-top: 18px;
 }
@@ -720,20 +849,294 @@ input:focus-visible {
   padding: 10px 12px;
 
   background: #1e293b;
+
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
 
   color: #ffffff;
   font-size: 14px;
+
   color-scheme: dark;
 }
 
 /* ========================================
-   10. Cosmos Status
+   11. Tokyo Sky
+======================================== */
+
+.tokyo-sky-panel {
+  position: absolute;
+
+  top: 20px;
+  right: 20px;
+  z-index: 25;
+
+  width: 230px;
+  padding: 16px;
+
+  background: rgba(8, 14, 28, 0.9);
+
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.tokyo-sky-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 12px;
+
+  color: #93c5fd;
+  -webkit-text-fill-color: #93c5fd;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.tokyo-sky-live {
+  color: #4ade80;
+  -webkit-text-fill-color: #4ade80;
+
+  font-size: 9px;
+}
+
+.tokyo-sky-date {
+  color: #cbd5e1;
+  -webkit-text-fill-color: #cbd5e1;
+
+  font-size: 12px;
+}
+
+.tokyo-sky-time {
+  margin-top: 5px;
+
+  font-size: 25px;
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.tokyo-sky-time small {
+  color: #94a3b8;
+  -webkit-text-fill-color: #94a3b8;
+
+  font-size: 11px;
+}
+
+.tokyo-moon-info {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 14px;
+  padding-top: 12px;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tokyo-moon-icon {
+  font-size: 30px;
+}
+
+.tokyo-moon-info strong {
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
+  font-size: 13px;
+}
+
+.tokyo-moon-info p {
+  margin: 4px 0 0;
+
+  color: #cbd5e1;
+  -webkit-text-fill-color: #cbd5e1;
+
+  font-size: 11px;
+}
+
+/* ========================================
+   12. Unified Control Dock
+======================================== */
+
+/* Desktop keeps the time bar independent. */
+
+.mobile-control-dock {
+  display: contents;
+}
+
+/* ========================================
+   13. Quick Time Control
+======================================== */
+
+.quick-time-control {
+  position: absolute;
+
+  left: 50%;
+  bottom: 125px;
+  z-index: 35;
+
+  transform: translateX(-50%);
+
+  width: min(480px, calc(100vw - 40px));
+
+  padding: 12px 16px;
+
+  background: rgba(8, 14, 28, 0.9);
+
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  border-radius: 16px;
+
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+.quick-time-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+  margin-bottom: 12px;
+
+  color: #cbd5e1;
+  -webkit-text-fill-color: #cbd5e1;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.quick-time-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.quick-time-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  min-width: 38px;
+  height: 38px;
+
+  padding: 0 7px;
+
+  background: rgba(59, 130, 246, 0.2);
+
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 10px;
+
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.quick-time-actions button:hover {
+  background: rgba(59, 130, 246, 0.35);
+}
+
+.quick-time-actions button:active {
+  transform: scale(0.94);
+}
+
+.quick-time-actions input[type="range"] {
+  flex: 1;
+  min-width: 0;
+
+  height: 28px;
+  margin: 0;
+
+  accent-color: #60a5fa;
+
+  cursor: pointer;
+  touch-action: pan-x;
+}
+
+.quick-time-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+  margin-top: 10px;
+
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.quick-time-labels > span {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.quick-time-current {
+  flex: 1;
+  min-width: 0;
+
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-align: center;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   14. Mobile Planet Navigation
+======================================== */
+
+.mobile-planet-nav {
+  display: none;
+}
+
+/* ========================================
+   15. Bottom Sheet
+======================================== */
+
+.sheet-drag-area {
+  display: none;
+}
+
+/* ========================================
+   16. Cosmos Status
 ======================================== */
 
 .cosmos-status {
   position: absolute;
+
   left: 50%;
   bottom: 24px;
   z-index: 15;
@@ -743,13 +1146,16 @@ input:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
+
   gap: 6px;
 
   min-width: 240px;
   max-width: calc(100vw - 40px);
+
   padding: 14px 28px;
 
   background: rgba(5, 10, 22, 0.72);
+
   border: 1px solid rgba(255, 200, 100, 0.24);
   border-radius: 18px;
 
@@ -762,15 +1168,18 @@ input:focus-visible {
 
   color: #ffffff;
   text-align: center;
+
   pointer-events: none;
 }
 
 .cosmos-status-indicator {
   display: flex;
   align-items: center;
+
   gap: 7px;
 
   color: #94a3b8;
+
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -779,15 +1188,20 @@ input:focus-visible {
 .status-pulse {
   width: 6px;
   height: 6px;
+
   border-radius: 50%;
   background: #4ade80;
 
-  box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
-  animation: statusPulse 2.5s ease-in-out infinite;
+  box-shadow:
+    0 0 10px rgba(74, 222, 128, 0.7);
+
+  animation:
+    statusPulse 2.5s ease-in-out infinite;
 }
 
 @keyframes statusPulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
 
@@ -800,45 +1214,35 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 10px;
 
   color: #ffcc77;
+
   font-size: 17px;
   font-weight: 700;
   letter-spacing: 3px;
+
   white-space: nowrap;
 }
 
 .status-sun {
-  font-size: 22px;
   color: #ffcc66;
-  text-shadow: 0 0 15px rgba(255, 180, 60, 0.65);
+  font-size: 22px;
+
+  text-shadow:
+    0 0 15px rgba(255, 180, 60, 0.65);
 }
 
 .cosmos-status-subtitle {
   color: #94a3b8;
+
   font-size: 10px;
   letter-spacing: 1px;
 }
 
 /* ========================================
-   11. Mobile Navigation
-======================================== */
-
-.mobile-planet-nav {
-  display: none;
-}
-
-/* ========================================
-   12. Bottom Sheet
-======================================== */
-
-.sheet-drag-area {
-  display: none;
-}
-
-/* ========================================
-   13. Scrollbars
+   17. Scrollbars
 ======================================== */
 
 .sidebar-content::-webkit-scrollbar,
@@ -861,7 +1265,7 @@ input:focus-visible {
 }
 
 /* ========================================
-   14. Fullscreen
+   18. Fullscreen
 ======================================== */
 
 .app:fullscreen {
@@ -871,7 +1275,7 @@ input:focus-visible {
 }
 
 /* ========================================
-   15. Tablet
+   19. Tablet
 ======================================== */
 
 @media (min-width: 701px) and (max-width: 1100px) {
@@ -889,6 +1293,11 @@ input:focus-visible {
     font-size: 18px;
   }
 
+  .simulation-clock {
+    left: 290px;
+    width: 210px;
+  }
+
   .time-control-panel {
     left: 15px;
     bottom: 15px;
@@ -900,6 +1309,7 @@ input:focus-visible {
 
   .planet-info {
     right: 15px;
+
     width: 300px;
     max-width: calc(100vw - 30px);
     max-height: 65vh;
@@ -907,21 +1317,25 @@ input:focus-visible {
 }
 
 /* ========================================
-   16. Mobile
+   20. Mobile
 ======================================== */
 
 @media (max-width: 700px) {
 
-  /* Sidebar */
+  /* ----------------------------------------
+     Sidebar
+  ---------------------------------------- */
 
   .app-sidebar {
     top: 12px;
     left: 12px;
+    z-index: 70;
 
     width: auto;
     max-width: calc(100vw - 24px);
     max-height: calc(100dvh - 20px);
 
+    background: rgba(8, 14, 28, 0.96);
     border-radius: 16px;
   }
 
@@ -932,9 +1346,14 @@ input:focus-visible {
 
   .sidebar-header h1 {
     margin: 0;
+
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+
     font-size: 16px;
     font-weight: 700;
     line-height: 1.3;
+
     white-space: nowrap;
   }
 
@@ -949,6 +1368,7 @@ input:focus-visible {
 
     font-size: 18px;
     font-weight: 700;
+
     border-radius: 12px;
   }
 
@@ -966,42 +1386,238 @@ input:focus-visible {
     font-size: 13px;
   }
 
-  /* Planet Labels */
+  /* ----------------------------------------
+     Planet Labels
+  ---------------------------------------- */
 
   .planet-label {
     padding: 5px 8px;
+
     font-size: 11px;
     gap: 5px;
   }
 
-  /* Mobile Dock */
+  /* ----------------------------------------
+     Planetary Time
+  ---------------------------------------- */
 
-  .mobile-planet-nav {
+  .simulation-clock {
+    top: 76px;
+    left: 10px;
+
+    width: min(185px, calc(50vw - 15px));
+
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+
+  .simulation-clock-header {
+    flex-wrap: wrap;
+    gap: 4px;
+
+    font-size: 9px;
+  }
+
+  .simulation-clock-date {
+    font-size: 10px;
+  }
+
+  .simulation-clock-time {
+    font-size: 19px;
+  }
+
+  .simulation-clock-time small {
+    font-size: 9px;
+  }
+
+  /* ----------------------------------------
+     Tokyo Sky
+  ---------------------------------------- */
+
+  .tokyo-sky-panel {
+    top: 76px;
+    right: 10px;
+
+    width: min(165px, calc(50vw - 15px));
+
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .tokyo-sky-heading {
+    flex-wrap: wrap;
+    gap: 4px;
+
+    margin-bottom: 8px;
+
+    font-size: 9px;
+  }
+
+  .tokyo-sky-date {
+    font-size: 10px;
+  }
+
+  .tokyo-sky-time {
+    font-size: 19px;
+  }
+
+  .tokyo-sky-time small {
+    font-size: 9px;
+  }
+
+  .tokyo-moon-info {
+    gap: 8px;
+  }
+
+  .tokyo-moon-icon {
+    font-size: 23px;
+  }
+
+  .tokyo-moon-info strong {
+    font-size: 11px;
+  }
+
+  .tokyo-moon-info p {
+    font-size: 10px;
+  }
+
+  /* ----------------------------------------
+     Unified Dock
+  ---------------------------------------- */
+
+  .mobile-control-dock {
     position: absolute;
+
     left: 10px;
     right: 10px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+
+    bottom: calc(
+      12px + env(safe-area-inset-bottom, 0px)
+    );
+
     z-index: 60;
 
     display: flex;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
 
-    padding: 10px;
+    gap: 0;
 
-    background: rgba(8, 14, 28, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(8, 14, 28, 0.96);
+
+    border: 1px solid rgba(96, 165, 250, 0.25);
     border-radius: 18px;
 
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
 
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    box-shadow:
+      0 15px 40px rgba(0, 0, 0, 0.5);
+
+    overflow: hidden;
+  }
+
+  /* ----------------------------------------
+     Quick Time Control
+  ---------------------------------------- */
+
+  .mobile-control-dock .quick-time-control {
+    position: static;
+
+    left: auto;
+    bottom: auto;
+
+    transform: none;
+
+    width: 100%;
+    max-width: none;
+
+    padding: 12px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .quick-time-header {
+    gap: 8px;
+    margin-bottom: 10px;
+
+    font-size: 10px;
+  }
+
+  .quick-time-actions {
+    gap: 6px;
+  }
+
+  .quick-time-actions button {
+    min-width: 32px;
+    height: 34px;
+
+    padding: 0 5px;
+
+    font-size: 11px;
+    border-radius: 8px;
+  }
+
+  .quick-time-actions input[type="range"] {
+    min-width: 0;
+    height: 32px;
+  }
+
+  .quick-time-labels {
+    gap: 6px;
+    margin-top: 8px;
+
+    font-size: 9px;
+  }
+
+  .quick-time-current {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  /* ----------------------------------------
+     Planet Dock
+  ---------------------------------------- */
+
+  .mobile-control-dock .mobile-planet-nav {
+    position: static;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 10px;
+    gap: 8px;
+
+    background: transparent;
+
+    border: none;
+    border-top:
+      1px solid rgba(255, 255, 255, 0.1);
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 
     overflow-x: auto;
+    overflow-y: hidden;
+
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
+
     scrollbar-width: none;
+
     -webkit-overflow-scrolling: touch;
   }
 
@@ -1014,19 +1630,26 @@ input:focus-visible {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     flex: 0 0 auto;
+
     gap: 7px;
 
     min-width: 64px;
     min-height: 58px;
+
     padding: 8px 10px;
 
     background: transparent;
+
     border: 1px solid transparent;
     border-radius: 12px;
 
     color: #cbd5e1;
+    -webkit-text-fill-color: #cbd5e1;
+
     font-size: 11px;
+
     white-space: nowrap;
 
     scroll-snap-align: center;
@@ -1040,8 +1663,12 @@ input:focus-visible {
 
   .mobile-planet-button.active {
     background: rgba(59, 130, 246, 0.22);
-    border-color: rgba(96, 165, 250, 0.55);
+
+    border-color:
+      rgba(96, 165, 250, 0.55);
+
     color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
   }
 
   .mobile-planet-button:active {
@@ -1056,6 +1683,7 @@ input:focus-visible {
   .mobile-planet-dot {
     width: 22px;
     height: 22px;
+
     border-radius: 50%;
 
     box-shadow:
@@ -1063,24 +1691,35 @@ input:focus-visible {
       0 0 12px rgba(255, 255, 255, 0.12);
   }
 
-  /* Planet Bottom Sheet */
+  /* ----------------------------------------
+     Planet Bottom Sheet
+  ---------------------------------------- */
 
   .planet-info.planet-bottom-sheet {
     position: absolute;
+
     top: auto;
     left: 8px;
     right: 8px;
-    bottom: calc(100px + env(safe-area-inset-bottom, 0px));
-    z-index: 55;
 
-    transform: translateY(var(--sheet-drag-y, 0px));
+    bottom: calc(
+      195px + env(safe-area-inset-bottom, 0px)
+    );
+
+    z-index: 65;
+
+    transform:
+      translateY(var(--sheet-drag-y, 0px));
 
     width: auto;
     max-width: none;
-    max-height: min(62dvh, 540px);
+
+    max-height: min(48dvh, 450px);
+
     padding: 8px 16px 20px;
 
     background: rgba(10, 17, 34, 0.97);
+
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 22px;
 
@@ -1093,9 +1732,11 @@ input:focus-visible {
 
     overflow-y: auto;
     overscroll-behavior: contain;
+
     -webkit-overflow-scrolling: touch;
 
-    animation: sheetSlideIn 0.3s ease-out;
+    animation:
+      sheetSlideIn 0.3s ease-out;
   }
 
   .sheet-drag-area {
@@ -1107,6 +1748,7 @@ input:focus-visible {
     margin: -8px 30px 10px;
 
     cursor: grab;
+
     touch-action: none;
     user-select: none;
   }
@@ -1118,6 +1760,7 @@ input:focus-visible {
   .sheet-handle {
     width: 44px;
     height: 5px;
+
     background: rgba(148, 163, 184, 0.6);
     border-radius: 10px;
   }
@@ -1128,7 +1771,7 @@ input:focus-visible {
   }
 
   .planet-bottom-sheet .planet-preview-3d {
-    height: 190px;
+    height: 170px;
     margin-bottom: 14px;
   }
 
@@ -1140,6 +1783,7 @@ input:focus-visible {
   .planet-bottom-sheet .planet-description {
     font-size: 13px;
     line-height: 1.7;
+
     margin-bottom: 15px;
   }
 
@@ -1155,50 +1799,82 @@ input:focus-visible {
     flex-wrap: wrap;
   }
 
-  /* Time Control */
+  /* ----------------------------------------
+     Detailed Time Control
+  ---------------------------------------- */
 
   .time-control-panel {
     left: 10px;
     right: 10px;
-    bottom: calc(185px + env(safe-area-inset-bottom, 0px));
+
+    bottom: calc(
+      195px + env(safe-area-inset-bottom, 0px)
+    );
+
+    z-index: 75;
 
     width: auto;
     max-width: none;
+
     max-height: 42dvh;
+
     padding: 14px;
-    z-index: 45;
   }
 
-  /* Hide Status on Mobile */
+  /* ----------------------------------------
+     Hide Cosmos Status
+  ---------------------------------------- */
 
   .cosmos-status {
     display: none;
   }
-
-  /* Bottom Sheet Animation */
-
-  @keyframes sheetSlideIn {
-    from {
-      opacity: 0;
-      translate: 0 35px;
-    }
-
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
-  }
 }
 
 /* ========================================
-   17. Small Mobile
+   21. Small Mobile
 ======================================== */
 
 @media (max-width: 360px) {
+  .simulation-clock {
+    padding: 8px;
+  }
+
+  .tokyo-sky-panel {
+    padding: 8px;
+  }
+
+  .simulation-clock-time,
+  .tokyo-sky-time {
+    font-size: 16px;
+  }
+
+  .quick-time-actions {
+    gap: 4px;
+  }
+
+  .quick-time-actions button {
+    min-width: 29px;
+    height: 32px;
+
+    padding: 0 3px;
+
+    font-size: 10px;
+  }
+
+  .quick-time-current {
+    font-size: 9px;
+  }
+
+  .mobile-planet-button {
+    min-width: 56px;
+  }
+
   .planet-info.planet-bottom-sheet {
     left: 6px;
     right: 6px;
-    max-height: 58dvh;
+
+    max-height: 45dvh;
+
     padding: 8px 12px 16px;
   }
 
@@ -1209,23 +1885,13 @@ input:focus-visible {
   .planet-bottom-sheet h2 {
     font-size: 20px;
   }
-
-  .mobile-planet-button {
-    min-width: 56px;
-  }
 }
 
+/* ========================================
+   22. Very Small Screens
+======================================== */
+
 @media (max-width: 240px) {
-  .mobile-planet-button {
-    min-width: 55px;
-    padding: 6px;
-  }
-
-  .mobile-planet-nav {
-    gap: 5px;
-    padding: 6px;
-  }
-
   .sidebar-header {
     padding: 10px;
     gap: 6px;
@@ -1240,10 +1906,44 @@ input:focus-visible {
     height: 34px;
     min-width: 34px;
   }
+
+  .mobile-planet-button {
+    min-width: 55px;
+    padding: 6px;
+  }
+
+  .mobile-control-dock .mobile-planet-nav {
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .quick-time-header {
+    flex-wrap: wrap;
+  }
+
+  .quick-time-current {
+    font-size: 8px;
+  }
 }
 
 /* ========================================
-   18. Reduced Motion
+   23. Bottom Sheet Animation
+======================================== */
+
+@keyframes sheetSlideIn {
+  from {
+    opacity: 0;
+    translate: 0 35px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ========================================
+   24. Reduced Motion
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1257,91 +1957,202 @@ input:focus-visible {
   .planet-close,
   .preview-controls button,
   .planet-label,
-  .mobile-planet-button {
+  .mobile-planet-button,
+  .quick-time-actions button {
     transition: none;
   }
 }
 
 /* ========================================
-   Mobile Header Visibility Fix
+   Time Travel - Now Button
 ======================================== */
 
+.quick-time-actions .quick-time-now {
+  min-width: 48px;
+  padding: 0 10px;
+
+  background: rgba(34, 197, 94, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  border-radius: 10px;
+
+  color: #86efac;
+  -webkit-text-fill-color: #86efac;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.quick-time-actions .quick-time-now:hover {
+  background: rgba(34, 197, 94, 0.3);
+}
+
 @media (max-width: 700px) {
-  .app-sidebar {
-    background: rgba(8, 14, 28, 0.96);
-    color: #ffffff;
+  .quick-time-actions .quick-time-now {
+    min-width: 42px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+/* ========================================
+   Tokyo Sky Compact
+======================================== */
+
+.tokyo-sky-panel.tokyo-sky-compact {
+  width: 220px;
+  padding: 12px 14px;
+}
+
+.tokyo-sky-compact .tokyo-sky-heading {
+  margin-bottom: 8px;
+  font-size: 10px;
+}
+
+.tokyo-sky-compact .tokyo-sky-date {
+  font-size: 11px;
+}
+
+.tokyo-sky-compact .tokyo-sky-time {
+  margin-top: 3px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.tokyo-sky-compact .tokyo-moon-info {
+  gap: 9px;
+  margin-top: 10px;
+  padding-top: 9px;
+}
+
+.tokyo-sky-compact .tokyo-moon-icon {
+  flex-shrink: 0;
+  font-size: 25px;
+}
+
+.tokyo-moon-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.tokyo-moon-details strong {
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  font-size: 11px;
+}
+
+.tokyo-moon-details span {
+  color: #cbd5e1;
+  -webkit-text-fill-color: #cbd5e1;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .tokyo-sky-panel.tokyo-sky-compact {
+    top: 76px;
+    right: 10px;
+
+    width: min(170px, calc(50vw - 15px));
+    padding: 9px 10px;
+    border-radius: 12px;
   }
 
-  .app-sidebar .sidebar-header {
-    color: #ffffff;
+  .tokyo-sky-compact .tokyo-sky-heading {
+    margin-bottom: 6px;
+    font-size: 9px;
   }
 
-  .app-sidebar .sidebar-header h1 {
-    color: #ffffff;
-    opacity: 1;
-    -webkit-text-fill-color: #ffffff;
+  .tokyo-sky-compact .tokyo-sky-date {
+    font-size: 10px;
   }
 
-  .app-sidebar .sidebar-toggle {
-    color: #ffffff;
-    -webkit-text-fill-color: #ffffff;
+  .tokyo-sky-compact .tokyo-sky-time {
+    font-size: 18px;
+  }
 
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.2);
+  .tokyo-sky-compact .tokyo-moon-info {
+    margin-top: 7px;
+    padding-top: 7px;
+    gap: 6px;
+  }
+
+  .tokyo-sky-compact .tokyo-moon-icon {
+    font-size: 20px;
+  }
+
+  .tokyo-moon-details strong {
+    font-size: 10px;
+  }
+
+  .tokyo-moon-details span {
+    font-size: 9px;
   }
 }
 
-/* ========================================
-   Mobile Text Visibility Fix
-======================================== */
-
+/* Unified collapsible dock: desktop and mobile */
+.mobile-control-dock {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(520px, calc(100vw - 24px));
+  max-height: min(65dvh, 580px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: rgba(8,14,28,.94);
+  border: 1px solid rgba(96,165,250,.3);
+  border-radius: 16px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 15px 40px rgba(0,0,0,.45);
+}
+.dock-section { min-width: 0; width: 100%; }
+.dock-section + .dock-section { border-top: 1px solid rgba(255,255,255,.1); }
+.dock-section-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; min-height: 36px; padding: 8px 14px;
+  background: transparent; border: 0; color: #e2e8f0;
+  font-size: 11px; font-weight: 700; letter-spacing: .5px;
+  text-align: left;
+}
+.dock-section-toggle:hover { background: rgba(59,130,246,.15); }
+.dock-content { min-width: 0; }
+.mobile-control-dock .quick-time-control {
+  position: static; transform: none; width: 100%; max-width: none;
+  padding: 10px 14px 14px; background: transparent; border: 0;
+  border-radius: 0; box-shadow: none; backdrop-filter: none;
+}
+.mobile-control-dock .mobile-planet-nav {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 8px 12px 12px; overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; scroll-snap-type: x proximity;
+}
+.mobile-control-dock .mobile-planet-button {
+  display: flex; flex: 0 0 auto; flex-direction: column; align-items: center;
+  justify-content: center; min-width: 62px; min-height: 58px; gap: 6px;
+  padding: 8px; border-radius: 10px; border: 1px solid transparent;
+  background: transparent; color: #cbd5e1; font-size: 11px;
+}
+.mobile-control-dock .mobile-planet-button.active { background: rgba(59,130,246,.22); border-color: #60a5fa; }
+.mobile-control-dock .mobile-planet-dot { width: 20px; height: 20px; border-radius: 50%; }
+.tokyo-sky-inline {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  padding: 8px 14px 12px; color: #cbd5e1; font-size: 11px;
+}
+.tokyo-sky-inline strong { color: #fff; font-variant-numeric: tabular-nums; }
 @media (max-width: 700px) {
-  /* App header */
-  .app-sidebar .sidebar-header h1 {
-    color: #ffffff;
-    -webkit-text-fill-color: #ffffff;
-    opacity: 1;
+  .mobile-control-dock {
+    left: 10px; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: none; width: auto; max-height: 48dvh;
   }
-
-  /* Sidebar toggle */
-  .app-sidebar .sidebar-toggle {
-    color: #ffffff;
-    -webkit-text-fill-color: #ffffff;
+  .mobile-control-dock .mobile-planet-nav { border: 0; }
+  .planet-info.planet-bottom-sheet, .time-control-panel {
+    bottom: calc(52dvh + env(safe-area-inset-bottom, 0px));
   }
-
-  /* Planet information panel */
-  .planet-info.planet-bottom-sheet {
-    color: #ffffff;
-    -webkit-text-fill-color: #ffffff;
-  }
-
-  /* Planet title */
-  .planet-info.planet-bottom-sheet h2 {
-    color: #ffffff;
-    -webkit-text-fill-color: #ffffff;
-    opacity: 1;
-  }
-
-  /* English planet name */
-  .planet-info.planet-bottom-sheet h2 small {
-    color: #94a3b8;
-    -webkit-text-fill-color: #94a3b8;
-  }
-
-  /* Planet description */
-  .planet-info.planet-bottom-sheet .planet-description {
-    color: #cbd5e1;
-    -webkit-text-fill-color: #cbd5e1;
-  }
-
-  /* Planet statistics */
-  .planet-info.planet-bottom-sheet .planet-stats span {
-    color: #94a3b8;
-    -webkit-text-fill-color: #94a3b8;
-  }
-
-  .planet-info.planet-bottom-sheet .planet-stats strong {
-    color: #ffffff;
-    -webkit-text-fill-color: #ffffff;
-  }
+  .tokyo-sky-inline { font-size: 10px; gap: 5px 9px; }
 }
